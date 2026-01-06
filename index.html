@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>happy birthday my love❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-container">
+      <section id="welcome-screen" class="screen active">
+        <h1 class="welcome-heading">
+          আমার তরফ থেকে তোমার জন্য ছোট উপহার
+        </h1>
+        <p>তুমি তৈরী তো ? </p>
+        <button id="start-button" class="action-button">
+        চলো খুলে দেখো 😘
+        </button>
+      </section>
+
+      <section id="timer-screen" class="screen hidden">
+        <h1 class="timer-heading">অপেক্ষা করো আর কিছু ক্ষন</h1>
+        <p class="sub-text">তোমার হাসিমুখ দেখার জন্য সময় গুনে চলেছি...</p>
+
+        <div id="countdown-display" class="timer-box">
+          <div class="time-unit"><span id="days">00</span> Day</div>
+          <div class="time-unit"><span id="hours">00</span> Hours</div>
+          <div class="time-unit"><span id="minutes">00</span>Minute</div>
+          <div class="time-unit"><span id="seconds">00</span> Seconds</div>
+        </div>
+        <div class="timer-info-text">সময় শেষ হয়ে এসেছে প্রায় 🥰</div>
+      </section>
+ <div id="candle-box" class="screen hidden">
+    <div class="flower-container"></div> 
+    
+    <div class="cake-container">
+        <div class="cake">
+            <div class="plate"></div>
+            <div class="layer layer-bottom"></div>
+            <div class="layer layer-middle"></div>
+            <div class="layer layer-top"></div>
+            <div class="icing"></div>
+        </div>
+        <div class="candle-container">
+            <div class="flame" id="main-flame"></div>
+            <div class="candle"></div>
+        </div>
+    </div>
+    <h2 class="wish-text">মোমবাতিটি টাচ করে নেভাও 🎂</h2>
+</div>
+
+      <section id="birthday-screen" class="screen hidden">
+        <canvas id="confetti-canvas"></canvas>
+
+        <div class="birthday-content">
+          <h1 class="birthday-heading"> HAPPY BIRTHDAY MY LOVE 🎊❤️😘</h1>
+
+          <div class="photo-gallery">
+            <img src="images/images1.jpeg" alt="Photo 1" class="gallery-img" />
+            <img
+              src="images/images2.jpeg"
+              alt="Photo 2"
+              class="gallery-img hidden-photo"
+            />
+            <img
+              src="images/images3.jpeg"
+              alt="Photo 3"
+              class="gallery-img hidden-photo"
+            />
+            <img
+              src="images/images4.jpeg"
+              alt="Photo 3"
+              class="gallery-img hidden-photo"
+            />
+            <img
+              src="images/images5.jpeg"
+              alt="Photo 3"
+              class="gallery-img hidden-photo"
+            />
+            <img
+              src="images/images6.jpeg"
+              alt="Photo 3"
+              class="gallery-img hidden-photo"
+            />
+            <img
+              src="images/images7.jpeg"
+              alt="Photo 3"
+              class="gallery-img hidden-photo"
+            />
+          </div>
+
+          <p id="personal-message">
+            Happy Birthday my love 🎊❤️😘 many many happy returns of the
+            day🎂🥳 aj er din ta tor valo jak valo vabe kata sara jibon valo
+            thak sustho thak nijer sopno puron kor ami sob somoy tor pase achi
+            samner dike egiye ja and onnak valo basi amar jiboner best part tui
+            ❤️ onnak jogra kori ami kintu valo o basi 😌🧿 and once again happy
+            Birthday to you babai 😘💗 love youuuuu🥹🫶🏻🧿
+          </p>
+
+          <!-- <button id="play-music-button" class="action-button">সারপ্রাইজ মিউজিক প্লে করো 🎶</button> -->
+        </div>
+      </section>
+    </div>
+    <audio id="birthday-audio" src="audio/happybirthday.mp3" loop></audio> 
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

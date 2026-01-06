@@ -1,0 +1,414 @@
+/* --- Google Fonts --- */
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Hind+Siliguri:wght@400;600&family=Poppins:wght@300;400;600&display=swap");
+
+:root {
+  --primary-pink: #ff4081;
+  --dark-pink: #d81b60;
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --bg-gradient: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+}
+
+/* --- বডি সেটআপ --- */
+body {
+  background: var(--bg-gradient);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* --- মেইন কার্ড ডিজাইন (ইমেজের মতো) --- */
+.screen {
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 40px 30px;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hidden {
+  display: none;
+}
+
+/* --- ফন্ট সেটিংস --- */
+.welcome-heading,
+.timer-heading,
+.sub-text,
+#personal-message,
+.wish-text {
+  font-family: "Hind Siliguri", sans-serif;
+  color: #4a148c;
+}
+
+.birthday-heading {
+  font-family: "Dancing Script", cursive;
+  font-size: 3rem;
+  color: var(--dark-pink);
+  animation: glow 2s infinite alternate;
+}
+
+/* --- অ্যানিমেটেড কেক সেকশন (ইমেজের মত) --- */
+.cake-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 30px auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  cursor: pointer;
+  animation: floating 3s infinite ease-in-out;
+}
+
+.cake {
+  position: absolute;
+  width: 150px;
+  height: 100px;
+  background: #f4e1d2;
+  border-radius: 15px 15px 0 0;
+  box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.1);
+}
+
+.layer {
+  position: absolute;
+  width: 100%;
+  height: 33%;
+  border-radius: 10px 10px 0 0;
+}
+.layer-bottom {
+  bottom: 0;
+  background: #6d4c41;
+}
+.layer-middle {
+  bottom: 33%;
+  background: #ff80ab;
+}
+.layer-top {
+  bottom: 66%;
+  background: #f4e1d2;
+}
+
+.candle-container {
+  position: absolute;
+  bottom: 100px;
+}
+.candle {
+  width: 10px;
+  height: 40px;
+  background: #ff4081;
+  border-radius: 4px;
+}
+.flame {
+  width: 14px;
+  height: 22px;
+  background: radial-gradient(#fff, #ffae00, #ff4500);
+  border-radius: 50% 50% 20% 20%;
+  position: absolute;
+  top: -24px;
+  left: -2px;
+  animation: flicker 0.1s infinite alternate;
+  box-shadow: 0 0 15px #ffae00;
+}
+
+.blown-out {
+  opacity: 0;
+  transform: scale(0);
+  transition: 0.5s;
+}
+
+/* --- ফটোগ্যালারি (৩ডি স্লাইড) --- */
+.photo-gallery {
+  width: 280px;
+  height: 280px;
+  margin: 25px auto;
+  position: relative;
+  perspective: 1000px;
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: rotateY(-50deg) scale(0.6);
+  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.visible-photo {
+  opacity: 1;
+  transform: rotateY(0) scale(1);
+}
+
+/* --- টাইমার ও বোতাম --- */
+.timer-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+.time-unit {
+  background: #fff;
+  padding: 10px;
+  border-radius: 15px;
+  min-width: 65px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+.time-unit span {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary-pink);
+}
+/* --- ব্যক্তিগত মেসেজ (ফন্ট সাইজ বাড়ানো হয়েছে) --- */
+#personal-message {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-size: 1.4rem; /* সাইজ আগে ১.১৫ ছিল, এখন ১.৪ করে দেওয়া হলো */
+  line-height: 1.8;
+  margin-top: 25px;
+  font-weight: 500; /* লেখাটা একটু মোটা দেখাবে */
+  white-space: normal;
+  word-wrap: break-word;
+  color: #590d22;
+  border-right: 3px solid var(--primary-pink); /* টাইপিং কার্সর */
+  padding: 0 15px;
+  text-align: center; /* মাঝখানে রাখার জন্য */
+}
+.action-button {
+  background: var(--primary-pink);
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(255, 64, 129, 0.3);
+}
+/* --- ঝরে পড়া ফুলের স্টাইল --- */
+.flower-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* যাতে ক্লিকে বাধা না দেয় */
+  overflow: hidden;
+  z-index: 1;
+}
+
+.flower {
+  position: absolute;
+  background: #ffb3c1; /* ফুলের রঙ */
+  border-radius: 50% 0 50% 50%; /* পাপড়ির মতো শেপ */
+  opacity: 0.8;
+  animation: falling 5s linear infinite;
+}
+
+/* লতাপাতার বর্ডার (ঐচ্ছিক) */
+#candle-box::before {
+  content: "🌸🍃🌸🍃🌸";
+  position: absolute;
+  top: 10px;
+  font-size: 20px;
+  opacity: 0.5;
+  letter-spacing: 20px;
+}
+
+/* --- এনিমেশন কিফ্রেম --- */
+@keyframes falling {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    left: calc(var(--random-x));
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    left: calc(var(--random-x) + 50px);
+  }
+}
+
+/* কেকের চারপাশের হালকা গ্লো */
+.cake-container::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 100px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 182, 193, 0.3) 0%,
+    transparent 70%
+  );
+  bottom: -20px;
+  z-index: -1;
+}
+/* --- লাভ হার্ট রেইন স্টাইল --- */
+.heart-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* যাতে ক্লিক করতে সমস্যা না হয় */
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heart-shape {
+  position: absolute;
+  font-size: 20px;
+  color: #ff4d6d;
+  user-select: none;
+  animation: heartFall linear forwards;
+}
+
+@keyframes heartFall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* --- অ্যানিমেশন কিফ্রেম --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes flicker {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(1deg) scale(1.1);
+  }
+}
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px #fff, 0 0 10px var(--primary-pink);
+  }
+  to {
+    text-shadow: 0 0 20px #fff, 0 0 30px var(--dark-pink);
+  }
+}
+/* --- রেসপনসিভ ডিজাইন (Media Queries) --- */
+
+/* ১. বড় ল্যাপটপ ও ডেস্কটপের জন্য (৯৯১px এর উপরে) */
+@media screen and (min-width: 992px) {
+    .screen {
+        max-width: 600px; /* ল্যাপটপে কার্ডটি একটু চওড়া হবে */
+        padding: 50px;
+    }
+    .photo-gallery {
+        width: 350px;
+        height: 350px;
+    }
+    .birthday-heading {
+        font-size: 4rem;
+    }
+}
+
+/* ২. ট্যাবলেট ও ছোট ল্যাপটপের জন্য (৯৯১px থেকে ৪৮১px) */
+@media screen and (max-width: 991px) {
+    .screen {
+        width: 85%;
+        padding: 35px 25px;
+    }
+    .birthday-heading {
+        font-size: 3rem;
+    }
+}
+
+/* ৩. মোবাইল ফোনের জন্য (৪৮০px থেকে একদম ছোট ৩২০px পর্যন্ত) */
+@media screen and (max-width: 480px) {
+    .screen {
+        width: 92%;
+        padding: 25px 15px;
+        border-radius: 30px;
+    }
+
+    /* ৩২০px স্ক্রিনে ফন্ট অ্যাডজাস্টমেন্ট */
+    .welcome-heading, .timer-heading {
+        font-size: 1.5rem !important;
+    }
+
+    .birthday-heading {
+        font-size: 2.2rem !important; /* মোবাইলে হেডিং ছোট করা হয়েছে যাতে ভেঙে না যায় */
+    }
+
+    .timer-box {
+        gap: 5px; /* ছোট মোবাইলে গ্যাপ কমানো হয়েছে */
+    }
+
+    .time-unit {
+        min-width: 60px;
+        padding: 8px;
+    }
+
+    .time-unit span {
+        font-size: 1.6rem;
+    }
+
+    .cake-container {
+        width: 180px;
+        height: 180px;
+        transform: scale(0.9); /* ছোট স্ক্রিনে কেক একটু ছোট দেখাবে */
+    }
+
+    .photo-gallery {
+        width: 250px; /* ছোট স্ক্রিনে ফটোগ্যালারি অ্যাডজাস্ট করা হয়েছে */
+        height: 250px;
+    }
+
+    #personal-message {
+        font-size: 1.1rem; /* ছোট মোবাইলে পড়ার সুবিধার জন্য সাইজ ঠিক করা হয়েছে */
+        line-height: 1.6;
+        padding: 0 5px;
+    }
+
+    .action-button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+/* ৪. অতি ক্ষুদ্র স্ক্রিন (৩২০px এর নিচে থাকলে) */
+@media screen and (max-width: 320px) {
+    .time-unit {
+        min-width: 50px;
+    }
+    .time-unit span {
+        font-size: 1.4rem;
+    }
+}
